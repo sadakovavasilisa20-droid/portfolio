@@ -1,0 +1,50 @@
+.line small{display:block;margin-top:12px;font-size:clamp(14px,1.5vw,20px);line-height:1}
+.process{min-height:130svh}.process ol{display:grid;grid-template-columns:repeat(5,1fr);gap:2vw;margin:16vh 0 0;padding:0;list-style:none}.process li{font-size:clamp(18px,2vw,28px);line-height:.95}.contact>p{max-width:420px;margin-top:10vh;font-size:14px}
+@media(max-width:700px){.process ol{grid-template-columns:1fr;gap:36px;margin-top:10vh}.card--3{order:4}.card--4{order:3}.card--7{order:8}.card--8{order:7}}
+
+/* Desktop first screen: direct geometry from сайт десктоп.svg, frame 71:7 */
+@font-face{font-family:'Roboto Condensed Hero';src:url('/src/assets/fonts/RobotoCondensed-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+.hero-reference{position:relative;width:1200px;height:700px;min-height:700px;padding:0;overflow:hidden;background:#e10600;color:#fff}
+.hero-photo{position:absolute;z-index:0;left:-60px;top:-33px;width:1320px;height:765px;object-fit:cover;object-position:center}
+.hero-photo-noise{position:absolute;z-index:1;inset:0;pointer-events:none;background:url('/src/assets/first-screen-noise.svg') 0 0 / 1200px 700px no-repeat}
+.hero-nav{position:absolute;z-index:3;left:0;top:0;width:1200px;height:80px;display:block}
+.hero-nav a{position:absolute;top:34px;color:#ff7acb;text-decoration:none;font-family:'Roboto Condensed Hero','Roboto Condensed',sans-serif;font-size:20px;font-weight:400;font-style:normal;font-stretch:condensed;line-height:1;letter-spacing:-.05em;font-synthesis:none;opacity:.5;filter:blur(2px)}
+.hero-nav a:nth-child(1){left:119px}.hero-nav a:nth-child(2){left:332px}.hero-nav a:nth-child(3){left:532px}.hero-nav a:nth-child(4){left:733px}.hero-nav a:nth-child(5){left:1007px}
+.hero-note{position:absolute;z-index:3;margin:0;color:#fff;font-family:'Roboto Condensed Hero','Roboto Condensed',sans-serif;font-size:20px;font-weight:400;font-style:normal;font-stretch:condensed;line-height:20px;letter-spacing:-.05em;font-synthesis:none;white-space:nowrap}
+.hero-note--one{left:425.84px;top:192.836px}.hero-note--two{left:600px;top:233.836px}
+.hero-underlines{position:absolute;z-index:3;left:0;top:0;width:1200px;height:700px;display:block;pointer-events:none;transform:translateY(-6px)}
+.hero-title{position:absolute;z-index:2;left:29px;top:331px;width:1142px;height:412px;display:block}
+.hero-button{position:absolute;z-index:4;left:488px;top:520px;width:224px;height:94px;display:block}
+.hero-button img{display:block;width:224px;height:94px}
+.hero-button-label{position:absolute;left:41.657px;top:26.922px;display:block;color:#e10600;font-family:'Roboto Condensed Hero',sans-serif;font-size:30px;font-weight:400;font-style:normal;line-height:35.15625px;letter-spacing:-.05em;white-space:nowrap;font-synthesis:none}
+.hero-reference~*{position:relative}
+.noise{animation:none!important}
+.blob{animation:none!important}
+@media(min-width:701px){body{background:#fff}.hero-reference{margin-inline:auto}}
+.hero-caption-original { display: none; }
+.about-reference-desktop{display:none}
+@media (min-width: 701px) {
+  .hero-reference :is(.hero-note, .hero-underlines) { display: none; }
+  #about { width: 100%; height: auto; min-height: 0; padding: 0; z-index: 11; }
+  .about-legacy { display: none; }
+  .about-reference-desktop { display: block; position: relative; isolation: isolate; aspect-ratio: 12 / 7; overflow: hidden; }
+  .about-layer, .about-reference-desktop > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .about-portrait { position: absolute; width: 8.166666667%; object-fit: cover; transform-origin: top left; mix-blend-mode: color-burn; }
+  .about-reference-desktop text { font-family: 'Roboto Condensed Hero'; font-weight: 400; font-style: normal; font-synthesis: none; }
+  .hero-reference :is(.hero-note, .hero-underlines) { display: none; }
+  .hero-caption-original {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    pointer-events: none;
+  }
+  .hero-caption-original text {
+    font-family: 'Roboto Condensed Hero';
+    font-style: normal;
+    font-weight: 400;
+    font-synthesis: none;
+  }
+}

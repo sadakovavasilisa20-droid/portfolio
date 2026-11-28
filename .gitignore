@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.DS_Store
+.env
+.env.*
+animation-reference.mp4
+video-frames/
+screenshots/
+

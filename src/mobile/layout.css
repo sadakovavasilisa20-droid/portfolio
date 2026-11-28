@@ -1,0 +1,13 @@
+.mobile-layout { display: none; }
+@media (max-width: 700px) {
+  :is(main,.pin-spacer) > section:has(> .mobile-layout) {
+    display: block; width: 100%; height: auto; min-height: 0; padding: 0;
+    margin: 0; background: #e10600; overflow: hidden;
+  }
+  section:has(> .mobile-layout) > :not(.mobile-layout),
+  body:has(.mobile-layout) :is(.noise, footer) { display: none; }
+  .mobile-layout { display: block; position: relative; isolation: isolate; }
+  .mobile-layout svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .mobile-layout text { font-family: 'Roboto Condensed Hero'; font-weight: 400; font-synthesis: none; }
+  .mobile-layout a svg > :last-child { pointer-events: bounding-box; }
+}
