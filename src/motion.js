@@ -47,7 +47,7 @@ export function installMotion(gsap, ScrollTrigger) {
       const cleanupGallery = setupGallery(scene('cases'),mobile,reduce,gallery,gsap,ScrollTrigger)
       if (reduce) return cleanupGallery
       const continuous = observeContinuousMotion()
-      document.querySelectorAll('.hero-photo-noise, .hero-button, .about-reference-desktop, #contact').forEach(element => continuous.track(element))
+      document.querySelectorAll('.hero-button, .about-reference-desktop, #contact').forEach(element => continuous.track(element))
       const timeline = section => gsap.timeline({scrollTrigger:{trigger:section,start:'clamp(top 90%)',end:'clamp(bottom 80%)',scrub:0.35}})
       for (const id of ['about','contact']) {
         const root = scene(id)
@@ -109,19 +109,8 @@ export function installMotion(gsap, ScrollTrigger) {
         trace.to(outlines,{filter:'blur(0px)',duration:.22,onComplete:()=>{traced.add(key);continuous.sync()}})
         ScrollTrigger.create({trigger:rect,start:'center 83%',once:true,onEnter:()=>{allowed=Math.max(allowed,i+1);trace.play()}})
       })
-      const grains = [...document.querySelectorAll((mobile?'.mobile-layout':'.desktop-scene')+' feTurbulence')]
-      const seeds = grains.map(g=>Number(g.getAttribute('seed')))
-      let frame = 0
-      const visible = new Set()
-      const observer = new IntersectionObserver(entries=>entries.forEach(e=>e.isIntersecting?visible.add(e.target):visible.delete(e.target)))
-      grains.forEach(g=>observer.observe(g.closest('svg')))
-      const timer = setInterval(()=>{
-        if(document.hidden)return
-        frame=(frame+1)%4
-        grains.forEach((g,i)=>{if(visible.has(g.closest('svg')))g.setAttribute('seed',seeds[i]+frame)})
-      },200)
       ScrollTrigger.refresh()
-      return ()=>{continuous.dispose();cleanupGallery();clearInterval(timer);observer.disconnect();grains.forEach((g,i)=>g.setAttribute('seed',seeds[i]))}
+      return ()=>{continuous.dispose();cleanupGallery()}
     })
   }
   document.addEventListener('mobile-layout-ready',setup)
