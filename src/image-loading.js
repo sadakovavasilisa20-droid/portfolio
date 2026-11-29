@@ -3,7 +3,11 @@ const observer = new IntersectionObserver(entries => {
   for (const entry of entries) {
     if (!entry.isIntersecting) continue
     for (const image of entry.target.querySelectorAll('[data-image-src]')) {
-      image.setAttribute('href', image.dataset.imageSrc)
+      const imageUrl = image.dataset.imageSrc
+      image.setAttribute('href', imageUrl)
+      // Keep the legacy SVG reference for WebKit versions that do not repaint
+      // an external <image> after only the SVG2 href is assigned dynamically.
+      image.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', imageUrl)
       delete image.dataset.imageSrc
     }
     observer.unobserve(entry.target)
